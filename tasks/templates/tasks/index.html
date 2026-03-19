@@ -1,0 +1,42 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Deadline Tracker</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+    <h1>Student Deadline Tracker</h1>
+
+    <form id="taskForm" method="POST" action="{% url 'add_task' %}">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter assignment" required>
+        <input type="date" name="deadline" required>
+        <button type="submit" id="addTaskButton">Add Task</button>
+    </form>
+
+    <div id="tasksList">
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task-box">
+                    <div class="task-info">
+                        <span class="task-title">{{ task.title }}</span>
+                        <span class="task-deadline">{{ task.deadline }}</span>
+                    </div>
+                    <div class="task-buttons">
+                        <a href="{% url 'edit_task' task.id %}"><button class="editButton">Edit</button></a>
+                        <a href="{% url 'delete_task' task.id %}"><button class="deleteButton">Delete</button></a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="task-box">
+                <div class="task-info">
+                    <span class="task-title">No tasks yet</span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
